@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven Coffee | Home</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">Brew<span>Haven.</span></a>
+    <nav>
+        <a class="active" href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+        <a class="btn" href="order.html">Order Now</a>
+        <button class="theme-toggle" aria-label="Toggle theme">☾</button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">WELCOME TO BREW HAVEN</p>
+            <h1>Your Daily Dose of <span>Happiness.</span></h1>
+            <p>Freshly brewed coffee, delicious treats, and a cozy place to enjoy every moment.</p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn">Explore Our Menu</a>
+                <a href="about.html" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button id="prevSlide" aria-label="Previous slide">‹</button>
+            <span id="slideNumber">01 / 03</span>
+            <button id="nextSlide" aria-label="Next slide">›</button>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <p class="eyebrow">WHY BREW HAVEN?</p>
+            <h2>A Little Cup of <span>Something Special</span></h2>
+        </div>
+        <div class="features">
+            <article class="feature-card">
+                <div class="feature-icon">☕</div>
+                <h3>Freshly Brewed</h3>
+                <p>Every cup is carefully prepared to bring out its best flavor.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Quality Beans</h3>
+                <p>We choose quality coffee beans for a rich and satisfying taste.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">♡</div>
+                <h3>Made With Love</h3>
+                <p>From your first sip to your last bite, every detail matters.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="split-section">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000" alt="Coffee being prepared">
+        <div>
+            <p class="eyebrow">OUR STORY</p>
+            <h2>More Than Just <span>Coffee.</span></h2>
+            <p>Brew Haven is a cozy place created for coffee lovers. We believe a good cup of coffee can make an ordinary day feel special.</p>
+            <p>Whether you're meeting friends, studying, or simply taking a break, there's always a place for you here.</p>
+            <a href="about.html" class="btn">Discover Our Story</a>
+        </div>
+    </section>
+
+    <section class="section offer-section">
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <h2>Make Today a <span>Better Day.</span></h2>
+        <p>Enjoy your favorite coffee and a delicious treat at Brew Haven.</p>
+        <a href="order.html" class="btn">Order Now</a>
+    </section>
+</main>
+
+<footer>
+    <a class="logo" href="index.html">Brew<span>Haven.</span></a>
+    <p>Good coffee. Good moments. Good company.</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="order.html">Order</a>
+    </div>
+    <p class="copyright">© 2026 Brew Haven Coffee. All rights reserved.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+const slides = [
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=2000",
+    "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=2000",
+    "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=2000"
+];
+
+let currentSlide = 0;
+const hero = document.querySelector(".hero");
+
+function showSlide() {
+    hero.style.backgroundImage =
+        `linear-gradient(90deg, rgba(25,17,12,.82), rgba(25,17,12,.2)), url("${slides[currentSlide]}")`;
+
+    document.getElementById("slideNumber").textContent =
+        `0${currentSlide + 1} / 03`;
+}
+
+document.getElementById("nextSlide").onclick = () => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide();
+};
+
+document.getElementById("prevSlide").onclick = () => {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide();
+};
+
+showSlide();
+
+setInterval(() => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide();
+}, 5000);
+</script>
+</body>
+</html>

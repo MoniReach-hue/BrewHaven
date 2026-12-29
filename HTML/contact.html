@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Brew Haven Coffee</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<header>
+    <a class="logo" href="index.html">Brew<span>Haven.</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a class="active" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="btn" href="order.html">Order Now</a>
+        <button class="theme-toggle" aria-label="Toggle theme">☾</button>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+        <h1>Get in <span>Touch.</span></h1>
+        <p>Questions, feedback, or just want to say hello?</p>
+    </section>
+
+    <section class="section contact-layout">
+
+        <div class="contact-info">
+            <p class="eyebrow">CONTACT INFORMATION</p>
+            <h2>Let's Start a <span>Conversation.</span></h2>
+            <p>Have something on your mind? Send us a message or come visit us.</p>
+
+            <div class="info-item">
+                <span>📍</span>
+                <div>
+                    <h3>Our Location</h3>
+                    <p>Siem Reap, Cambodia</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>✉</span>
+                <div>
+                    <h3>Email</h3>
+                    <p>hello@brewhaven.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>☎</span>
+                <div>
+                    <h3>Phone</h3>
+                    <p>+855 12 345 678</p>
+                </div>
+            </div>
+
+            <!-- Semantic HTML List -->
+            <h3 class="hours-title">How Can We Help?</h3>
+            <ul class="contact-list">
+                <li>Questions about our menu</li>
+                <li>Group visits and reservations</li>
+                <li>Feedback and suggestions</li>
+            </ul>
+
+            <!-- Semantic HTML Table -->
+            <h3 class="hours-title">Opening Hours</h3>
+
+            <table class="hours-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Opening Hours</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Monday – Friday</td>
+                        <td>8:00 AM – 8:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Saturday</td>
+                        <td>9:00 AM – 9:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>9:00 AM – 6:00 PM</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <h2>Send Us a Message</h2>
+
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" placeholder="Enter your name" required>
+
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" placeholder="Enter your email" required>
+
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" placeholder="What is this about?" required>
+
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" rows="6" placeholder="Write your message..." required></textarea>
+
+            <button class="btn" type="submit">Send Message</button>
+        </form>
+
+    </section>
+</main>
+
+<footer>
+    <a class="logo" href="index.html">Brew<span>Haven.</span></a>
+    <p>Good coffee. Good moments. Good company.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="order.html">Order</a>
+    </div>
+
+    <p class="copyright">© 2026 Brew Haven Coffee. All rights reserved.</p>
+</footer>
+
+<script src="common.js"></script>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+    alert("Thank you for contacting Brew Haven!");
+    event.target.reset();
+});
+</script>
+
+</body>
+</html>

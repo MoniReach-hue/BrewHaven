@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Now | Brew Haven Coffee</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">Brew<span>Haven.</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+        <a class="btn" href="order.html">Order Now</a>
+        <button class="theme-toggle" aria-label="Toggle theme">☾</button>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <p class="eyebrow">FRESHLY MADE FOR YOU</p>
+        <h1>Place Your <span>Order.</span></h1>
+        <p>Choose your favorites and let us take care of the rest.</p>
+    </section>
+
+    <section class="section order-layout">
+        <form id="orderForm" class="order-form">
+            <h2>Your Order</h2>
+
+            <h3 class="form-subheading">Coffee</h3>
+
+            <div class="order-item">
+                <label for="espresso">Espresso — $2.00</label>
+                <input type="number" id="espresso" min="0" max="20" value="0" data-name="Espresso" data-price="2">
+            </div>
+            <div class="order-item">
+                <label for="cappuccino">Cappuccino — $3.00</label>
+                <input type="number" id="cappuccino" min="0" max="20" value="0" data-name="Cappuccino" data-price="3">
+            </div>
+            <div class="order-item">
+                <label for="icedLatte">Iced Latte — $3.50</label>
+                <input type="number" id="icedLatte" min="0" max="20" value="0" data-name="Iced Latte" data-price="3.5">
+            </div>
+            <div class="order-item">
+                <label for="americano">Americano — $2.50</label>
+                <input type="number" id="americano" min="0" max="20" value="0" data-name="Americano" data-price="2.5">
+            </div>
+            <div class="order-item">
+                <label for="mocha">Mocha — $3.50</label>
+                <input type="number" id="mocha" min="0" max="20" value="0" data-name="Mocha" data-price="3.5">
+            </div>
+            <div class="order-item">
+                <label for="vanillaLatte">Vanilla Latte — $3.50</label>
+                <input type="number" id="vanillaLatte" min="0" max="20" value="0" data-name="Vanilla Latte" data-price="3.5">
+            </div>
+
+            <h3 class="form-subheading">Food</h3>
+
+            <div class="order-item">
+                <label for="croissant">Butter Croissant — $2.50</label>
+                <input type="number" id="croissant" min="0" max="20" value="0" data-name="Butter Croissant" data-price="2.5">
+            </div>
+            <div class="order-item">
+                <label for="cake">Chocolate Cake — $3.50</label>
+                <input type="number" id="cake" min="0" max="20" value="0" data-name="Chocolate Cake" data-price="3.5">
+            </div>
+            <div class="order-item">
+                <label for="cookies">Chocolate Cookies — $2.00</label>
+                <input type="number" id="cookies" min="0" max="20" value="0" data-name="Chocolate Cookies" data-price="2">
+            </div>
+
+            <h3 class="form-subheading">Your Details</h3>
+
+            <label for="customerName">Full Name</label>
+            <input type="text" id="customerName" placeholder="Enter your name" required>
+
+            <label for="customerPhone">Phone Number</label>
+            <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+
+            <label for="orderType">Order Type</label>
+            <select id="orderType">
+                <option value="Dine In">Dine In</option>
+                <option value="Takeaway">Takeaway</option>
+            </select>
+
+            <div class="total-line">
+                <span>Total</span>
+                <strong id="totalPrice">$0.00</strong>
+            </div>
+
+            <button class="btn submit-order" type="submit">Place Order</button>
+        </form>
+
+        <aside class="order-summary">
+            <h2>Order Summary</h2>
+            <p>Your selected items will appear here.</p>
+            <div id="summaryItems"></div>
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="summaryTotal">$0.00</strong>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<footer>
+    <a class="logo" href="index.html">Brew<span>Haven.</span></a>
+    <p>Good coffee. Good moments. Good company.</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="order.html">Order</a>
+    </div>
+    <p class="copyright">© 2026 Brew Haven Coffee. All rights reserved.</p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+const orderInputs = document.querySelectorAll(".order-item input");
+const totalPrice = document.getElementById("totalPrice");
+const summaryTotal = document.getElementById("summaryTotal");
+const summaryItems = document.getElementById("summaryItems");
+
+function updateOrder() {
+    let total = 0;
+    let summary = "";
+
+    orderInputs.forEach(input => {
+        const quantity = Math.max(0, Math.min(20, Number(input.value) || 0));
+        const price = Number(input.dataset.price);
+
+        if (quantity > 0) {
+            const subtotal = quantity * price;
+            total += subtotal;
+
+            summary += `
+                <div class="summary-item">
+                    <span>${input.dataset.name} × ${quantity}</span>
+                    <strong>$${subtotal.toFixed(2)}</strong>
+                </div>`;
+        }
+    });
+
+    summaryItems.innerHTML = summary || "<p>No items selected yet.</p>";
+    totalPrice.textContent = `$${total.toFixed(2)}`;
+    summaryTotal.textContent = `$${total.toFixed(2)}`;
+}
+
+orderInputs.forEach(input => {
+    input.addEventListener("input", updateOrder);
+});
+
+document.getElementById("orderForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const total = [...orderInputs].reduce((sum, input) => {
+        return sum + (Number(input.value) || 0) * Number(input.dataset.price);
+    }, 0);
+
+    if (total === 0) {
+        alert("Please select at least one item.");
+        return;
+    }
+
+    const items = [...orderInputs]
+        .filter(input => Number(input.value) > 0)
+        .map(input => `${input.dataset.name} x ${input.value}`)
+        .join("\n");
+
+    const name = document.getElementById("customerName").value;
+    const phone = document.getElementById("customerPhone").value;
+    const type = document.getElementById("orderType").value;
+
+    alert(
+        `Thank you, ${name}!\n\n` +
+        `Order Type: ${type}\n` +
+        `Phone: ${phone}\n\n` +
+        `${items}\n\n` +
+        `Total: $${total.toFixed(2)}`
+    );
+
+    event.target.reset();
+    updateOrder();
+});
+
+updateOrder();
+</script>
+</body>
+</html>
